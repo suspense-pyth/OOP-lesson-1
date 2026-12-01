@@ -9,9 +9,9 @@ class Hero:
         print(f'Артур бьёт Мерлина на {self.attack}. У Мерлина осталось {enemy.hp} HP')
 
     def heal(self, amount):
-        amount.hp += amount
-        if amount.hp > 100:
-            amount.hp = 100
+        self.hp += amount
+        if self.hp > 100:
+            self.hp = 100
     def is_alive(self):
         if self.hp > 0:
             return self.hp
