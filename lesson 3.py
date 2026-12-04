@@ -1,8 +1,21 @@
 class Hero:
     def __init__(self, name, hp, attack):
         self.name = name
-        self.hp = hp
+        self._hp = hp
         self.attack = attack
+
+    @property
+    def hp(self):
+        return self._hp
+
+    @hp.setter
+    def hp(self, value):
+        if value < 0:
+            value = 0
+        elif value > 100:
+            value = 100
+        self._hp = value
+
 
     def attack_enemy(self, enemy):
         enemy.hp -= self.attack
@@ -10,12 +23,6 @@ class Hero:
 
     def heal(self, amount):
         self.hp += amount
-        if self.hp <= 100:
-            print(f"{self.name}, вылечился на {amount}, здоровье равно {self.hp}")
-
-        else:
-            self.hp = 100
-            print(f"{self.name}, вылечился на {amount}, здоровье равно {self.hp}")
 
 
     def is_alive(self):
@@ -28,7 +35,13 @@ merlin = Hero("Мерлин", 80, 25)
 
 arthur.attack_enemy(merlin)     # 80 → 65
 merlin.attack_enemy(arthur)     # 100 → 75
-arthur.heal(50)                 # 75 → 100 (обрезалось, было бы 125)
-arthur.heal(10)                 # остаётся 100
-print(arthur.is_alive())        # True
-print(merlin.is_alive())
+
+arthur.hp = 150                 # сеттер обрежет до 100
+print(arthur.hp)                # 100
+
+arthur.hp = -30                 # сеттер обрежет до 0
+print(arthur.hp)                # 0
+print(arthur.is_alive())        # False
+
+arthur.heal(50)                 # 0 → 50
+print(arthur.hp)                # 50
